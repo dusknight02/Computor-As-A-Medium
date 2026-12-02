@@ -12,13 +12,15 @@ public class GameManager : MonoBehaviour
     public GameObject playerPrefab;
     public GameObject enemyOnePrefab;
     public GameObject enemyTwoPrefab;
+    public GameObject bossEnemyPrefab;
     public GameObject cloudPrefab;
-    public GameObject gameOverText;
-    public GameObject restartText;
+    public GameObject rightBarrierPrefab;
+    public GameObject leftBarrierPrefab;
     public GameObject powerupPrefab;
     public GameObject coinPrefab;
     public GameObject audioPlayer;
     public GameObject gameOverUI; // GameObject that will control the game over screen
+    public GameObject gameWinUI;
 
     public AudioClip powerupSound;
     public AudioClip powerdownSound;
@@ -34,6 +36,8 @@ public class GameManager : MonoBehaviour
     public int cloudMove;
 
     private bool gameOver;
+    private bool gameWin;
+    private bool thereIsBoss;
 
     // Start is called before the first frame update
     void Start()
@@ -44,9 +48,12 @@ public class GameManager : MonoBehaviour
         score = 0;
         cloudMove = 1;
         gameOver = false;
+        gameWin = false;
+        thereIsBoss = false;
         AddScore(0);
         Instantiate(playerPrefab, transform.position, Quaternion.identity);
         CreateSky();
+        CreateBarriers();
         InvokeRepeating("CreateEnemy", 1, 3);
         InvokeRepeating("CreateEnemyTwo", 2, 4);
         InvokeRepeating("CreateCoin", 1, 3);
@@ -60,11 +67,16 @@ public class GameManager : MonoBehaviour
         if (gameOver && Input.GetKeyDown(KeyCode.R)) // *DO NOT DELETE THIS CODE IN CASE SOMETHING BREAKS WITH THE GAME OVER SCREEN*
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        } 
-        
+        }
+        CreateBoss(); // The game will be constantly checking to see if the player has reached 30 or more points
     }
 
-    
+    private void CreateBarriers()
+    {
+        Instantiate(rightBarrierPrefab);
+        Instantiate(leftBarrierPrefab);
+    }
+
     void CreateEnemy()
     {
         Instantiate(enemyOnePrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, verticalScreenSize, 0), Quaternion.Euler(180, 0, 0));
@@ -139,6 +151,15 @@ public class GameManager : MonoBehaviour
         score = score + earnedScore;
         scoreText.text = "Score: " + score;
     }
+    // Spawns boss plane once the player has over 30 points
+    void CreateBoss()
+    {
+        if (score >= 30 && !thereIsBoss)
+        {
+            thereIsBoss = true;
+            Instantiate(bossEnemyPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, 5f, 0), Quaternion.Euler(180, 0, 0));
+        }
+    }
 
     public void ChangeLivesText(int currentLives)
     {
@@ -149,6 +170,14 @@ public class GameManager : MonoBehaviour
     {
         gameOverUI.SetActive(true);
         gameOver = true;
+        CancelInvoke();
+        cloudMove = 0;
+    }
+    // Shows "You won!"
+    public void GameWin()
+    {
+        gameWinUI.SetActive(true);
+        gameWin = true;
         CancelInvoke();
         cloudMove = 0;
     }
