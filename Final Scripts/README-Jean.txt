@@ -10,6 +10,8 @@ I probably won't keep working on this, mostly due to time. I'll have other thing
 
 Google Drive Build Link: https://drive.google.com/drive/folders/1zdLMkiBbm085troyfKofbquXkXeSNlbV?usp=sharing
 
+Video Link: https://youtu.be/AMCbiMNmODI
+
 Repository Link: https://github.com/dusknight02/Computor-As-A-Medium/tree/Final/Final%20Scripts
 
 Alternative REPO (Only has the project directory): https://github.com/jean-brucato/Computer-As-a-Medium
